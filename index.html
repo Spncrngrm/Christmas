@@ -10,8 +10,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#233c32">
-<meta name="description" content="Twelve little notes for Steph, from December 13 to Christmas Eve.">
-<title>12 little notes for Steph</title>
+<title>Just for you</title>
+<meta name="description" content="A little surprise.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%23233c32'/%3E%3Cpath d='M13 26h38v28H13z' fill='%23c66e60'/%3E%3Cpath d='M10 20h44v10H10z' fill='%23da8a79'/%3E%3Cpath d='M32 20v34M32 20c-20 0-20-18-9-12 6 3 9 12 9 12s3-9 9-12c11-6 11 12-9 12' stroke='%23f7e4b5' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light;--paper:#f8f2e7;--ink:#263b32;--muted:#686c60;--red:#a3433b;--gold:#aa813f;--line:#ded5c4;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
@@ -36,6 +36,125 @@ body{background:#f4eee4;background-image:none}.hero{background:#a7b2a3;color:#38
 
 .extra-box{margin:44px auto 0;padding:18px 0 8px;border-top:1px dashed var(--line);text-align:center}.extra-box p{margin:0 0 9px;color:#756b5e;font-size:11px}.extra-box .secret{min-height:36px}
 </style>
+ <style>
+html:not(.unlocked) body > :not(#private-login) {
+  display: none !important;
+}
+
+html.unlocked #private-login {
+  display: none;
+}
+
+#private-login {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f4eee4;
+}
+
+.login-box {
+  width: min(100%, 340px);
+  padding: 40px 28px;
+  text-align: center;
+  background: #fbf6ed;
+  border: 1px solid #d8cec0;
+  border-radius: 6px;
+}
+
+.login-box h2 {
+  font: normal 26px Georgia, serif;
+  color: #382b25;
+  margin: 0 0 24px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  text-align: center;
+  font: 22px Georgia, serif;
+  letter-spacing: 6px;
+  background: #f4eee4;
+  border: 1px solid #d8cec0;
+  border-radius: 4px;
+  color: #382b25;
+  outline-color: #849487;
+}
+
+.login-box button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px;
+  background: #516b58;
+  color: #fff6e4;
+  border: none;
+  border-radius: 4px;
+}
+
+#login-error {
+  color: #9b5854;
+  font-size: 13px;
+  margin-bottom: 0;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.body.insertAdjacentHTML('afterbegin', `
+    <section id="private-login">
+      <form class="login-box" id="login-form">
+        <h2>Our inside joke:</h2>
+        <input
+          id="login-answer"
+          type="text"
+          placeholder="_ _ _ _"
+          aria-label="Our inside joke"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+        >
+        <button type="submit">Open</button>
+        <p id="login-error" aria-live="polite" hidden>
+          Try again :)
+        </p>
+      </form>
+    </section>
+  `);
+
+  function unlock() {
+    document.documentElement.classList.add('unlocked');
+    document.title = '12 little notes for Steph';
+
+    try {
+      sessionStorage.setItem('christmas-unlocked', 'true');
+    } catch {}
+  }
+
+  document.title = 'Just for you';
+
+  try {
+    if (sessionStorage.getItem('christmas-unlocked') === 'true') {
+      unlock();
+    }
+  } catch {}
+
+  document.getElementById('login-form')
+    .addEventListener('submit', e => {
+      e.preventDefault();
+
+      const answer = document.getElementById('login-answer');
+
+      if (answer.value.trim().toLowerCase() === 'corn') {
+        unlock();
+      } else {
+        document.getElementById('login-error').hidden = false;
+        answer.select();
+      }
+    });
+});
+</script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
